@@ -112,6 +112,7 @@ var notPublic = map[string]string{
 	"POST /client/hwtest":                    "for machines that boot, without a login",
 	"POST /client/hardware":                  "for machines that boot, without a login",
 	"POST /client/key":                       "for machines that boot, without a login",
+	"POST /client/disk":                      "for machines that boot, without a login",
 	"GET /client/pxechamp.cer":               "for machines that boot, without a login",
 	"GET /client/mmx64.efi":                  "for machines that boot, without a login",
 	"GET /client/wimboot":                    "for machines that boot, without a login",

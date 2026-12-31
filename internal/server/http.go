@@ -169,6 +169,7 @@ func handler(app *webApp) http.Handler {
 	mux.HandleFunc("POST /client/hwtest", app.handleHWTest)
 	mux.HandleFunc("POST /client/hardware", app.handleHardware)
 	mux.HandleFunc("POST /client/key", app.handleHasKey)
+	mux.HandleFunc("POST /client/disk", app.handleLocalDisk)
 	mux.HandleFunc("GET /client/pxechamp.cer", app.handleCert)
 	mux.HandleFunc("GET /client/mmx64.efi", app.handleMokManager)
 	mux.HandleFunc("GET /client/uefi-shell", app.handleShellList)

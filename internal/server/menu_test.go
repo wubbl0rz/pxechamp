@@ -80,7 +80,7 @@ func TestMenu(t *testing.T) {
 			"shim --timeout 60000 http://10.99.0.2:8080/files/debian-trixie/debian-installer/amd64/bootnetx64.efi ||\nboot || goto failed\n",
 		"archiso_http_srv=http://10.99.0.2:8080/files/systemrescue/ checksum",
 		":old\nsanboot http://10.99.0.2:8080/files/old/old.iso\n",
-		":local\nexit 1\n",
+		":local\niseq ${platform} efi && params && param order ${efi/BootOrder:hexraw} && param current ${efi/BootCurrent:hexraw} && chain --autofree --timeout 3000 ${server}/client/disk##params ||\nexit 1\n",
 		"\n:failed\nimgfree\nchain --autofree --timeout 3000 ${server}/client/failed?mac=${netX/mac}&entry=${target} ||\n",
 	} {
 		if !strings.Contains(menu, want) {

@@ -4,6 +4,12 @@ Every change of PXEChamp, newest first. For users: [RELEASE-NOTES.md](RELEASE-NO
 
 ## Unreleased
 
+### 🖥️ Machines
+
+| # | New |
+|---|---|
+| 1 | **Boot from local disk** starts at once on UEFI machines, without waiting for the other network boots of the firmware |
+
 ## 0.1.0-beta.3 - 2026-12-31
 
 ### 🪟 Windows

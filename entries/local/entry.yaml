@@ -2,6 +2,8 @@ name: Boot from local disk
 arch: [bios, efi]
 always: true
 secure_boot: true
-# an error code: after a plain exit UEFI firmware opens its setup menu instead of the next
-# boot device
-script: exit 1
+# UEFI: the server finds out what the firmware would start from disk (localdisk.go). Else an error
+# code: after a plain exit UEFI firmware opens its setup menu instead of the next boot device
+script: |
+  iseq ${platform} efi && params && param order ${efi/BootOrder:hexraw} && param current ${efi/BootCurrent:hexraw} && chain --autofree --timeout 3000 ${server}/client/disk##params ||
+  exit 1
