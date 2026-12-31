@@ -37,11 +37,11 @@
 	}
 
 	// the main pages as links next to the logo, docs and settings as buttons on the right
-	const mainPages = [
+	const mainPages = $derived([
 		{ href: '/', label: 'Machines', icon: MonitorIcon, active: (p) => p === '/' || p.startsWith('/clients/') },
 		{ href: '/images', label: 'Images', icon: DiscIcon, active: (p) => p.startsWith('/images') },
-		{ href: '/install', label: 'Quick', title: 'Quick install', icon: ZapIcon, active: (p) => p.startsWith('/install') }
-	];
+		...(data.about?.build.slim ? [] : [{ href: '/install', label: 'Quick', title: 'Quick install', icon: ZapIcon, active: (p) => p.startsWith('/install') }])
+	]);
 
 	const extras = {
 		cats: () => import('#lib/cats/Cats.svelte'),

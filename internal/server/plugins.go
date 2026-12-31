@@ -60,6 +60,9 @@ func (p *plugins) addExamples() error {
 		return err
 	}
 	for _, d := range list {
+		if !exampleWanted(d.Name()) {
+			continue
+		}
 		if id := strings.TrimSuffix(d.Name(), example); !slices.Contains(had, id) {
 			if !there(id) {
 				if err := os.CopyFS(filepath.Join(p.dir, d.Name()), mustSub(examples, d.Name())); err != nil {

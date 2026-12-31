@@ -459,7 +459,7 @@ func (app *webApp) handleState(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, map[string]any{
 		"server": map[string]any{"listen": app.about.Listen, "data": app.about.Data, "pxe": app.about.PXE, "net": app.net.Load(), "base": app.net.Load().base, "interfaces": interfaces()},
 		"free":   free, "total": total, "logs": logs, "settings": s, "splash": app.splashList(), "themes": themes(app.about.Data), "secure_boot_key": fingerprint, "upgrade": app.upgradeState(),
-		"build": map[string]any{"version": version(), "commit": c, "time": buildTime, "dev": devBuild},
+		"build": map[string]any{"version": version(), "commit": c, "time": buildTime, "dev": devBuild, "slim": slim},
 	})
 }
 

@@ -13,7 +13,7 @@
 		if (!data.entries) return;
 		shell.load().catch(() => {});
 		dos.load().catch(() => {});
-		loadDrivers().catch(() => {});
+		if (!data.about.build.slim) loadDrivers().catch(() => {});
 	});
 	const count = (n, what) => (n ? `${n} ${n === 1 ? what : what + 's'}` : '');
 	function fact(e) {
@@ -52,5 +52,5 @@
 <Item.Group class="-mx-2 w-auto gap-0">
 	{#each rows as e (e.id)}{@render row(pages[e.id], e, fact(e))}{/each}
 	{#if hardware.length}{@render row('/images/hardware', { id: 'hardware', name: 'Hardware' }, state(hardware))}{/if}
-	{@render row('/images/windows', { id: 'windows', name: 'Windows' }, count(drivers.packs?.filter((p) => !p.own).length, 'folder'))}
+	{#if !data.about.build.slim}{@render row('/images/windows', { id: 'windows', name: 'Windows' }, count(drivers.packs?.filter((p) => !p.own).length, 'folder'))}{/if}
 </Item.Group>

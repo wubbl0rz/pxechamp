@@ -47,6 +47,10 @@
 		'Keep logs for': 'keep-logs', 'Server log': 'server-log', Password: 'current', 'Look for new versions of PXEChamp': 'look-for-releases',
 		'Zero touch': 'zero-touch', 'Plans end after': 'zero-touch-hours' };
 
+	// a slim build has no page for these, and no image for some of the others (slim.go)
+	const there = (name) => !data.about?.build.slim || !['Windows', 'Quick install', 'FreeDOS', 'Windows share port', 'Zero touch', 'Plans end after'].includes(name);
+	const shown = (list) => Object.entries(list).filter(([name]) => there(name));
+
 	// find: what to go to there. The page draws it when it has its data, and may still grow above it
 	async function go(href, find, block) {
 		went = true;
@@ -111,9 +115,9 @@
 				...['Add machine', 'Add image'].map((label) => ({ label, Icon: PlusIcon, run: () => ((went = true), (adding = label)) }))
 			],
 			Pages: [
-				...Object.entries(pages).map(([label, href]) => page(label, href)),
-				...Object.entries(morePages).map(([label, href]) => page(label, href, 'Images')),
-				...Object.entries(cards).flatMap(([on, titles]) => titles.map((label) => ({ id: `${on} ${label}`, label, more: on, typed: true, Icon: ArrowRightIcon, run: () => goCard(on, label) })))
+				...shown(pages).map(([label, href]) => page(label, href)),
+				...shown(morePages).map(([label, href]) => page(label, href, 'Images')),
+				...shown(cards).flatMap(([on, titles]) => titles.map((label) => ({ id: `${on} ${label}`, label, more: on, typed: true, Icon: ArrowRightIcon, run: () => goCard(on, label) })))
 			],
 			Images: [
 				...added.map((e) => ({ id: e.id, label: e.name, more: versionText(e), tags: [e.category, ...(e.tags ?? [])], entry: e, run: () => go(`/images/${e.id}`) })),
@@ -122,7 +126,7 @@
 			Settings: [
 				{ label: 'Theme', Icon: PaletteIcon, then: themeStep },
 				...['System', 'Light', 'Dark'].map((m) => ({ label: `Mode: ${m}`, Icon: PaletteIcon, run: () => setMode(m.toLowerCase()) })),
-				...Object.entries(settings).map(([label, id]) => ({ label, Icon: SettingsIcon, run: () => goSetting(id) }))
+				...shown(settings).map(([label, id]) => ({ label, Icon: SettingsIcon, run: () => goSetting(id) }))
 			],
 			Guide: guide.map((i) => ({ ...i, typed: true }))
 		};

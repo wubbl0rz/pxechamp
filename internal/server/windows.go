@@ -307,6 +307,9 @@ func (app *webApp) windowsProblem(e *Entry) error {
 // syncShare starts the share when a Windows entry is on and downloaded, and stops it when none
 // is. Like ProxyDHCP it listens only on the PXE interface, and in dev builds only with one.
 func (app *webApp) syncShare() {
+	if slim {
+		return
+	}
 	states, err := loadStates(app.db)
 	if err != nil {
 		slog.Error("windows share", "err", err)

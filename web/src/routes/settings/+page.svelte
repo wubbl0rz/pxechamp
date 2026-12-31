@@ -399,10 +399,10 @@
 				</div>
 				{@render row('web-address', 'Address of the web UI', 'For the QR codes, when the web UI is behind a proxy.', webAddressControl, webError)}
 				{@render row('linux-screen', 'Screen of Linux and Windows Setup', 'See and control them in the browser.', linuxScreenControl)}
-				<div class="grid gap-4 py-4 *:py-0">
+				{#if !data.about.build.slim}<div class="grid gap-4 py-4 *:py-0">
 					{@render row('zero-touch', 'Zero touch', 'Select machines in the list and install them with nobody in front of them.', zeroTouchControl, '', undefined, 'Experimental')}
 					{@render row('zero-touch-hours', 'Plans end after', 'Hours until a machine that waits is no longer installed.', planHoursControl, plansOK ? '' : '1 to 720 hours')}
-				</div>
+				</div>{/if}
 				{@render row(
 					'secure-boot',
 					'Secure Boot',
@@ -412,13 +412,13 @@
 				{#if data.secureBootKey}
 					{@render row('', 'Secure Boot key', 'Compare it when you enroll it at a machine.', secureBootKey)}
 				{/if}
-				{@render row(
+				{#if !data.about.build.slim}{@render row(
 					'windows-port',
 					'Windows share port',
 					'Port of the share for Windows Setup.',
 					portControl,
 					portOK ? '' : '1 to 65535'
-				)}
+				)}{/if}
 				{@render row('', 'API tokens', 'For scripts and Home Assistant.', tokensControl)}
 			</Card.Content>
 			<Card.Footer class="justify-end gap-2">

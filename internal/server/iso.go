@@ -199,6 +199,11 @@ type isoInfo struct {
 	known    bool     // what is in it is known, so also that it does not start like a CD
 }
 
+// withoutWindows: a slim build can not start it.
+func (info *isoInfo) withoutWindows() {
+	info.Windows, info.known, info.Problem = nil, true, "Can't start this ISO: this build of PXEChamp has no Windows."
+}
+
 func (info *isoInfo) starts() bool {
 	return info.Boot != nil || info.CD != nil || info.ESXi || info.Windows != nil || info.FreeBSD && info.Problem == ""
 }
@@ -277,6 +282,9 @@ func (info *isoInfo) inspect(img fs.FS, file string, size int64) {
 		info.Problem = noNetwork + err.Error() + "."
 	case exists(img, "sources/boot.wim"):
 		info.inspectWindows(img, file)
+		if slim {
+			info.withoutWindows()
+		}
 	case exists(img, "x64/sources/boot.wim"):
 		info.Problem, info.known = "Can't start this Windows: the ISO holds two, for 32 and 64 bits. Take one for 64 bits only.", true
 	case exists(img, "boot/isoboot"): // FreeBSD and what is made of it; isos.look makes the file for it

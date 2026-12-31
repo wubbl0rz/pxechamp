@@ -161,7 +161,7 @@ func loadEntries(dir string) ([]*Entry, error) {
 	}
 	var entries []*Entry
 	for _, d := range dirs {
-		if !d.IsDir() {
+		if !d.IsDir() || dir == "" && !isKept(d.Name()) {
 			continue
 		}
 		e, err := loadEntry(mustSub(fsys, d.Name()), fsys, d.Name())
