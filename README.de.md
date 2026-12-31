@@ -1,5 +1,5 @@
 <div align="center" width="100%">
-    <img src="splash/pixie.svg" width="290" alt="Pixie, a small fairy with a cat on her shoulder" />
+    <img src="splash/flocke.webp" width="290" alt="Flocke, a woman with short silver hair and a black bomber jacket, a blue network cable over her shoulder" />
 </div>
 
 <div align="center" width="100%">

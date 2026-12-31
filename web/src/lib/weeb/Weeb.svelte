@@ -1,14 +1,11 @@
 <script>
-	// The friends of the theme Weeb: one of them stands on the first card and says something that fits. Loaded by the
+	// The host of the theme Weeb: Flocke stands on the first card and says something that fits. Loaded by the
 	// layout only with this theme. The other places (empty lists, toasts) are in weeb.css.
 	import { page } from '$app/state';
 	import { installStates } from '#lib/format.js';
 	import { data, needsLogin, needsSetup } from '#lib/store.svelte.js';
 	import { say } from './sayings.js';
-	import pani from './pani.svg';
-	import patch from './patch.svg';
-	import pixie from './pixie.svg';
-	import susu from './susu.svg';
+	import pixie from './pixie.webp';
 	import style from './weeb.css?url'; // a plain import would load it with every theme
 
 	let styled = $state(false);
@@ -38,8 +35,7 @@
 		if (data.loaded && !data.clients.length) return 'pixie empty'; // Susu sleeps in the list
 		return data.clients.some((c) => c.last?.result === 'loading' && recent(c.last.at, 10)) ? 'pixie booting' : 'pixie hello';
 	});
-	const [who, what] = $derived(scene.split(' '));
-	const pictures = { pani, patch, pixie, susu };
+	const what = $derived(scene.split(' ')[1]);
 
 	const petals = Array.from({ length: 14 }, (_, i) => ({ left: (i * 37 + 5) % 100, wait: (i * 1.7) % 9, time: 8 + ((i * 3) % 5) }));
 	let falling = $state(true);
@@ -65,7 +61,7 @@
 {#if styled}
 	{#key scene}
 		<div class="weeb weeb-host" aria-hidden="true">
-			<img src={pictures[who]} alt="" />
+			<img src={pixie} alt="" />
 			<p>{say(what)}</p>
 		</div>
 	{/key}

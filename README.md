@@ -1,5 +1,5 @@
 <div align="center" width="100%">
-    <img src="splash/pixie.svg" width="290" alt="Pixie, a small fairy with a cat on her shoulder" />
+    <img src="splash/flocke.webp" width="290" alt="Flocke, a woman with short silver hair and a black bomber jacket, a blue network cable over her shoulder" />
 </div>
 
 <div align="center" width="100%">
@@ -22,6 +22,26 @@
   <br>
   <b><a href="https://wubbl0rz.github.io/pxechamp/demo/">Try the demo in your browser</a></b>
 </p>
+
+## ❄️ This fork
+
+A smaller PXEChamp for networks of NixOS machines, with Flocke as its mascot. Built with `-tags slim`, it has no Windows, no Quick install and no
+installers of other distributions, and opens no port for a Windows share. NixOS, the rescue systems and the tools stay, and so do your
+[own ISOs](guide/custom.md#your-own-iso) and [image plugins](guide/custom.md#image-plugins). The list is in
+[`internal/server/slim.go`](internal/server/slim.go).
+
+```nix
+{
+  imports = [ inputs.pxechamp.nixosModules.default ];
+  services.pxechamp = {
+    enable = true;
+    interface = "eth0";
+    openFirewall = true;
+  };
+}
+```
+
+Without the tag it is the original program. The rest of this page is about that one.
 
 ## ✨ Why PXEChamp?
 

@@ -1,6 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="230" height="185" viewBox="0 0 46 37" shape-rendering="crispEdges">
-<!-- The stars from the wand of Pixie to the QR code, on the loading screen (qr.go), drawn by scripts/splash.sh. One unit is one pixel of her: scale by whole numbers only. -->
-<path fill="#e8b020" d="M27 32h1v1h-1zM27 33h1v1h-1zM25 34h1v1h-1zM26 34h1v1h-1zM28 34h1v1h-1zM29 34h1v1h-1zM27 35h1v1h-1zM27 36h1v1h-1zM34 31h1v1h-1zM33 32h1v1h-1zM35 32h1v1h-1zM34 33h1v1h-1zM37 29h1v1h-1zM36 24h1v1h-1zM36 25h1v1h-1zM34 26h1v1h-1zM35 26h1v1h-1zM37 26h1v1h-1zM38 26h1v1h-1zM36 27h1v1h-1zM36 28h1v1h-1zM32 22h1v1h-1zM31 23h1v1h-1zM33 23h1v1h-1zM32 24h1v1h-1zM26 18h1v1h-1zM26 19h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM26 21h1v1h-1zM26 22h1v1h-1zM21 22h1v1h-1zM20 17h1v1h-1zM19 18h1v1h-1zM21 18h1v1h-1zM20 19h1v1h-1zM14 13h1v1h-1zM14 14h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM14 16h1v1h-1zM14 17h1v1h-1zM9 16h1v1h-1zM8 17h1v1h-1zM10 17h1v1h-1zM9 18h1v1h-1zM8 12h1v1h-1zM25 14h1v1h-1zM30 11h1v1h-1zM29 12h1v1h-1zM31 12h1v1h-1zM30 13h1v1h-1zM41 10h1v1h-1zM40 11h1v1h-1zM42 11h1v1h-1zM41 12h1v1h-1zM43 6h1v1h-1z"/>
-<path fill="#fff3c4" d="M27 34h1v1h-1zM34 32h1v1h-1zM36 26h1v1h-1zM32 23h1v1h-1zM26 20h1v1h-1zM20 18h1v1h-1zM14 15h1v1h-1zM9 17h1v1h-1zM30 12h1v1h-1zM41 11h1v1h-1z"/>
-<path fill="#ffd75e" d="M31 36h1v1h-1zM41 26h1v1h-1zM28 24h1v1h-1zM15 20h1v1h-1zM20 12h1v1h-1zM36 14h1v1h-1zM1 9h1v1h-1zM43 1h1v1h-1z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="185" viewBox="0 0 230 185">
+	<!-- What rises beside Flocke up to the QR code (qr.go). scripts/splash.sh makes the PNG. -->
+	<path fill="#bfe6ff" fill-opacity="1" d="M217.0 1.0L223.1 4.5L223.1 11.5L217.0 15.0L210.9 11.5L210.9 4.5z"/>
+	<path fill="#7ebae4" fill-opacity="0.8" d="M207.0 26.0L210.5 28.0L210.5 32.0L207.0 34.0L203.5 32.0L203.5 28.0z"/>
+	<path fill="#bfe6ff" fill-opacity="0.9" d="M222.0 43.0L226.3 45.5L226.3 50.5L222.0 53.0L217.7 50.5L217.7 45.5z"/>
+	<path fill="#7ebae4" fill-opacity="0.85" d="M211.0 64.0L217.9 68.0L217.9 76.0L211.0 80.0L204.1 76.0L204.1 68.0z"/>
+	<path fill="#bfe6ff" fill-opacity="0.7" d="M224.0 88.0L227.5 90.0L227.5 94.0L224.0 96.0L220.5 94.0L220.5 90.0z"/>
+	<path fill="#7ebae4" fill-opacity="0.6" d="M204.0 100.0L207.5 102.0L207.5 106.0L204.0 108.0L200.5 106.0L200.5 102.0z"/>
+	<path fill="#bfe6ff" fill-opacity="0.8" d="M217.0 116.0L222.2 119.0L222.2 125.0L217.0 128.0L211.8 125.0L211.8 119.0z"/>
+	<path fill="#7ebae4" fill-opacity="0.6" d="M209.0 142.0L212.5 144.0L212.5 148.0L209.0 150.0L205.5 148.0L205.5 144.0z"/>
+	<path fill="#bfe6ff" fill-opacity="0.7" d="M221.0 155.0L225.3 157.5L225.3 162.5L221.0 165.0L216.7 162.5L216.7 157.5z"/>
+	<path fill="#7ebae4" fill-opacity="0.6" d="M212.0 173.5L215.0 175.2L215.0 178.8L212.0 180.5L209.0 178.8L209.0 175.2z"/>
 </svg>

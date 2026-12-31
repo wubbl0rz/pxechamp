@@ -182,8 +182,8 @@ func TestLoading(t *testing.T) {
 				changed++
 			}
 		}
-		if hair := (color.RGBA{0x5f, 0xd0, 0xc5, 0xff}); changed == 0 || pic.At(872, 488) != hair {
-			t.Fatalf("%d pixels of Pixie, her hair is %v", changed, pic.At(872, 488))
+		if top := (color.RGBA{0x15, 0x18, 0x1d, 0xff}); changed == 0 || pic.At(887, 561) != top {
+			t.Fatalf("%d pixels of Flocke, her top is %v", changed, pic.At(887, 561))
 		}
 	}
 	// a machine that is not known: no code, so no trail
