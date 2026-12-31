@@ -28,3 +28,5 @@
 
 # files of a release (scripts/release.sh)
 /dist/
+
+/result
