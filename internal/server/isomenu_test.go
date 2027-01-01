@@ -66,6 +66,21 @@ func TestBootMenuTooLarge(t *testing.T) {
 	if err == nil {
 		t.Error("read all of it")
 	}
+	// a short menu that expands to a lot of text through a variable
+	_, err = readBootMenu(isoOf(map[string]string{"boot/grub/grub.cfg": "set a=" + strings.Repeat("x", 8000) + "\necho " + strings.Repeat("$a ", 1000)}))
+	if err == nil {
+		t.Error("inserted all variable values")
+	}
+	// a menu entry that repeats the same initrd many times
+	for name, menu := range map[string]string{
+		"boot/grub/grub.cfg":    "menuentry x {\nlinux /k\ninitrd " + strings.Repeat("/i ", 1000) + "\n}",
+		"isolinux/isolinux.cfg": "label x\nkernel /k\ninitrd " + strings.Repeat("/i,", 1000) + "/i",
+		"loader/entries/a.conf": "linux /k\n" + strings.Repeat("initrd /i\n", 1000),
+	} {
+		if list, err := readBootMenu(isoOf(map[string]string{name: menu, "k": " ", "i": " "})); len(list) > 0 || err != nil {
+			t.Errorf("%s: %d entries, %v", name, len(list), err)
+		}
+	}
 }
 
 // FuzzBootMenu: whatever is in the boot menu of an ISO, the boot script has no more commands than ours.

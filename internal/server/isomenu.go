@@ -30,10 +30,11 @@ var menuFiles = []string{
 
 // The menus are files of strangers: more than this is not read.
 const (
-	maxMenuBytes   = 4 << 20 // of all files together, each time one is read
+	maxMenuBytes   = 4 << 20 // for all files read and all variable values inserted, counted every time
 	maxMenuDepth   = 8
 	maxMenuEntries = 500
 	maxMenuValue   = 8 << 10 // of a variable
+	maxMenuInitrds = 32      // per entry: each one is unpacked to inspect it
 )
 
 // menuReader reads a boot menu file and those it includes.
@@ -116,7 +117,7 @@ func (m *menuReader) linuxes() []bootEntry {
 			ok = ok && st != nil && st.Mode().IsRegular()
 			return p
 		}
-		if e.kernel == "" {
+		if e.kernel == "" || len(e.initrds) > maxMenuInitrds {
 			continue
 		}
 		e.kernel = file(e.kernel)
@@ -289,7 +290,7 @@ func (m *menuReader) grubWords(line string) (cmds [][]string) {
 			name := strings.Trim(line[i+1:i+v[1]], "{}")
 			i += v[1] - 1
 			value := m.vars[name]
-			if w.Len()+len(value) > maxMenuValue {
+			if m.left -= int64(len(value)); m.left < 0 || w.Len()+len(value) > maxMenuValue {
 				continue
 			}
 			if quote != 0 {
@@ -345,8 +346,10 @@ func (m *menuReader) syslinux(name string, depth int) {
 		return path.Join(path.Dir(name), p)
 	}
 	initrds := func(list string) (out []string) {
-		for _, i := range strings.Split(list, ",") {
-			out = append(out, rel(i))
+		for i := range strings.SplitSeq(list, ",") {
+			if out = append(out, rel(i)); len(out) > maxMenuInitrds {
+				break // linuxes skips this entry
+			}
 		}
 		return out
 	}
