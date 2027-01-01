@@ -4,6 +4,8 @@ Every change of PXEChamp, newest first. For users: [RELEASE-NOTES.md](RELEASE-NO
 
 ## Unreleased
 
+- Fixed: a crafted FreeBSD ISO with a directory loop could crash PXEChamp on every start.
+
 ## 0.1.0-beta.3 - 2026-12-31
 
 ### 🪟 Windows
