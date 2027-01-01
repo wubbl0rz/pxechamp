@@ -5,6 +5,7 @@ import (
 	"bytes"
 	"compress/zlib"
 	"encoding/binary"
+	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -15,6 +16,8 @@ import (
 const (
 	isoSector = 2048
 	uzipBlock = 64 << 10
+	// maxBootDirs limits how many sectors of directories are read below /boot: 16 MB, like maxDirSize in isofs.
+	maxBootDirs = 16 << 20 / isoSector
 )
 
 // isoEntry is a directory entry of an ISO: where it is, and the place of the file it names.
@@ -66,7 +69,8 @@ func loadISOToRAM(name, to string) error {
 	if int(conf.bytes)%isoSector+len(add) > isoSector { // the rest of its last sector is free
 		return fmt.Errorf("no room in loader.conf, it has %d bytes", conf.bytes)
 	}
-	end, err := boot.end(iso)
+	left := int64(maxBootDirs)
+	end, err := boot.end(iso, &left)
 	if err != nil {
 		return err
 	}
@@ -119,15 +123,20 @@ func loadISOToRAM(name, to string) error {
 	return os.Rename(f.Name(), to)
 }
 
-// end returns the sector after the last one of the directory dir and all in it.
-func (dir isoEntry) end(f *os.File) (int64, error) {
-	end := int64(dir.sector) + (int64(dir.bytes)+isoSector-1)/isoSector
+// end returns the sector after the last one used by the directory dir and everything in it. left is the number of
+// directory sectors it may still read: the ISO is untrusted, and a directory can point back to one of its parents.
+func (dir isoEntry) end(f *os.File, left *int64) (int64, error) {
+	sectors := (int64(dir.bytes) + isoSector - 1) / isoSector
+	end := int64(dir.sector) + sectors
 	if !dir.dir {
 		return end, nil
 	}
+	if *left -= max(sectors, 1); *left < 0 {
+		return 0, errors.New("the ISO has too many directories in /boot, or they are in a loop")
+	}
 	entries, err := dir.list(f)
 	for _, e := range entries {
-		n, err := e.end(f)
+		n, err := e.end(f, left)
 		if err != nil {
 			return 0, err
 		}

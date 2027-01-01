@@ -71,6 +71,47 @@ func TestOwnFreeBSD(t *testing.T) {
 	}
 }
 
+// A directory record that isofs skips can point back to /boot. Inspecting the ISO must still finish.
+func TestFreeBSDLoop(t *testing.T) {
+	name := filepath.Join(t.TempDir(), "loop.iso")
+	iso := bytes.ReplaceAll(makeISO(t, map[string]string{"/boot/loader.conf": "a=1", "/boot/isoboot": "x", "/boot/sub/x": "x"}), []byte("\x0cLOADER.CON;1\x00"), []byte("\x0dLOADER.CONF;1"))
+	if err := os.WriteFile(name, iso, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	f, err := os.OpenFile(name, os.O_RDWR, 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer f.Close()
+	at := func(dir isoEntry, name string) isoEntry {
+		e, err := dir.find(f, name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return e
+	}
+	root, err := readISOEntry(f, 16*isoSector+156)
+	if err != nil {
+		t.Fatal(err)
+	}
+	boot := at(root, "BOOT")
+	sub := at(boot, "SUB")
+	sub.sector, sub.bytes = boot.sector, boot.bytes
+	if err := sub.write(f); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := f.WriteAt([]byte{2 | 4}, sub.at+25); err != nil { // directory + associated file: isofs skips it
+		t.Fatal(err)
+	}
+	info := inspectISO(f, "loop.iso")
+	if !info.FreeBSD || !info.starts() {
+		t.Fatalf("%+v", info)
+	}
+	if info.toRAM(name, int64(len(iso))); !strings.Contains(info.Problem, "too many directories") {
+		t.Errorf("says %q", info.Problem)
+	}
+}
+
 func unpackUzip(t *testing.T, b []byte) []byte {
 	var out bytes.Buffer
 	at := func(i uint32) uint64 { return binary.BigEndian.Uint64(b[136+8*i:]) }
