@@ -4,6 +4,8 @@ Every change of PXEChamp, newest first. For users: [RELEASE-NOTES.md](RELEASE-NO
 
 ## Unreleased
 
+- Fixed: a crafted boot menu in an ISO could use up all memory.
+
 ## 0.1.0-beta.3 - 2026-12-31
 
 ### 🪟 Windows
